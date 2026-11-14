@@ -1,0 +1,31 @@
+﻿> local.prefijo
+"kuntur-vientosur-dev"
+> local.nombre_alb
+{
+  "api" = "kuntur-vientosur-dev-api"
+  "web" = "kuntur-vientosur-dev-web"
+}
+> lookup(local.config[var.environment], "backends", 2)
+2
+> lookup(local.config["prod"], "instance_type", "t3.micro")
+"t3.small"
+> cidrsubnet(var.vpc_cidr, 4, 8)
+"10.0.128.0/20"
+> local.subredes_publicas
+[
+  "10.0.0.0/20",
+  "10.0.16.0/20",
+]
+> { for clave, regla in local.reglas_web : clave => regla.puerto if contains(try(regla.ambientes, ["dev", "qa", "prod"]), "dev") }
+{
+  "http_alb" = 80
+  "ssh_admin" = 22
+}
+> { for clave, regla in local.reglas_web : clave => regla.puerto if contains(try(regla.ambientes, ["dev", "qa", "prod"]), "qa") }
+{
+  "http_alb" = 80
+}
+> local.es_prod ? "NAT activo" : "NAT deshabilitado"
+"NAT deshabilitado"
+> !(var.environment != "dev" || var.conservar_datos)
+true

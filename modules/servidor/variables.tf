@@ -57,3 +57,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "ip_publica" {
+  description = "Si es true, las instancias reciben IP publica"
+  type        = bool
+  default     = true
+}

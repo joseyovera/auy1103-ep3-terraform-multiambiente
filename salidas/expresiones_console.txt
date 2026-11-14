@@ -1,0 +1,10 @@
+local.prefijo
+local.nombre_alb
+lookup(local.config[var.environment], "backends", 2)
+lookup(local.config["prod"], "instance_type", "t3.micro")
+cidrsubnet(var.vpc_cidr, 4, 8)
+local.subredes_publicas
+{ for clave, regla in local.reglas_web : clave => regla.puerto if contains(try(regla.ambientes, ["dev", "qa", "prod"]), "dev") }
+{ for clave, regla in local.reglas_web : clave => regla.puerto if contains(try(regla.ambientes, ["dev", "qa", "prod"]), "qa") }
+local.es_prod ? "NAT activo" : "NAT deshabilitado"
+!(var.environment != "dev" || var.conservar_datos)

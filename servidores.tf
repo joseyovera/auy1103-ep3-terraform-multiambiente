@@ -40,7 +40,8 @@ module "web_estatico" {
   ami_id         = data.aws_ami.ubuntu.id
   instance_type  = local.tipo_instancia
   vpc_id         = module.vpc.vpc_id
-  subnet_ids     = module.vpc.public_subnets
+  subnet_ids     = local.es_prod ? module.vpc.private_subnets : module.vpc.public_subnets
+  ip_publica     = !local.es_prod
   user_data      = local.user_data_estatico
   reglas_ingress = local.reglas_web
 }
@@ -54,7 +55,8 @@ module "backends" {
   ami_id         = data.aws_ami.ubuntu.id
   instance_type  = local.tipo_instancia
   vpc_id         = module.vpc.vpc_id
-  subnet_ids     = module.vpc.public_subnets
+  subnet_ids     = local.es_prod ? module.vpc.private_subnets : module.vpc.public_subnets
+  ip_publica     = !local.es_prod
   user_data      = local.user_data_backend
   reglas_ingress = local.reglas_backend
 }

@@ -58,6 +58,9 @@ locals {
 
   # Subredes de datos solo si se piden: porciones 8, 9, 10
   subredes_datos = var.crear_subred_datos ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 8)] : []
+
+  # Subredes privadas solo en prod: porciones 4, 5, 6
+  subredes_privadas = local.es_prod ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 4)] : []
 }
 
 locals {

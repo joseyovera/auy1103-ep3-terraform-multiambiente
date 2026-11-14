@@ -8,6 +8,7 @@ module "vpc" {
 
   public_subnets   = local.subredes_publicas
   database_subnets = local.subredes_datos
+  private_subnets  = local.subredes_privadas
 
   # Grupo de subredes para RDS y ruta a internet para conectarse desde DBeaver
   create_database_subnet_group           = var.crear_subred_datos

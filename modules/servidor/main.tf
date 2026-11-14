@@ -35,7 +35,7 @@ resource "aws_instance" "this" {
   instance_type               = var.instance_type
   subnet_id                   = element(var.subnet_ids, count.index)
   vpc_security_group_ids      = [aws_security_group.this.id]
-  associate_public_ip_address = true
+  associate_public_ip_address = var.ip_publica
   user_data                   = var.user_data
   user_data_replace_on_change = true
 
