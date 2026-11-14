@@ -60,3 +60,18 @@ locals {
   subredes_datos = var.crear_subred_datos ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 8)] : []
 }
 
+locals {
+  # ---------- 5. user_data con plantillas ----------
+  user_data_estatico = templatefile("${path.module}/templates/estatico.sh.tftpl", {
+    prefijo     = local.prefijo
+    ambiente    = upper(var.environment)
+    titulo      = title(format("%s %s", var.empresa, var.proyecto))
+    integrantes = [for persona in var.integrantes : title(persona)]
+  })
+
+  user_data_backend = templatefile("${path.module}/templates/backend.sh.tftpl", {
+    prefijo  = local.prefijo
+    ambiente = upper(var.environment)
+    imagen   = "nginxdemos/hello"
+  })
+}
