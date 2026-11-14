@@ -1,0 +1,1176 @@
+﻿random_id.snapshot: Refreshing state... [id=3Gl2]
+random_password.db: Refreshing state... [id=none]
+data.http.mi_ip: Reading...
+data.http.mi_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.disponibles: Reading...
+data.aws_ami.ubuntu: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0da2f73b08fad6526]
+data.aws_availability_zones.disponibles: Read complete after 0s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-08b275ac6cc5dbefb]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-031d9f1e97e29f282]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-00df9b9ea7b23e9ee]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-0dcbc06e295e52cc3]
+aws_security_group.alb["api"]: Refreshing state... [id=sg-08480b92e0918f828]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-01bb15222e56f01bf]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-04aa66e6ed6aa3202]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-07a83a94a9e9d7164]
+aws_security_group.alb["web"]: Refreshing state... [id=sg-09c8c78999dcd70df]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0682d94c935b11ec4]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-08bdf02b54300cb45]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0e8953e6ebf78f580]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-01aaa4da80465c32c]
+module.vpc.aws_db_subnet_group.database[0]: Refreshing state... [id=kuntur-vientosur-dev-vpc]
+module.web_estatico.aws_security_group.this: Refreshing state... [id=sg-041258d8a6fb1797d]
+module.backends.aws_security_group.this: Refreshing state... [id=sg-01f6d064857ba3cb8]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0904e061f8d1b5554]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-01aaa4da80465c32c1080289494]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-090072e86f2829b1c]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-api/f94e56279b8891a7]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-web/dff3532678577bf5]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0e8953e6ebf78f5801080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0ef9ac610c0e06fd7]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0b6f6ff7985944879]
+module.backends.aws_instance.this[0]: Refreshing state... [id=i-061cba5706d0243a6]
+module.backends.aws_instance.this[1]: Refreshing state... [id=i-0e3eda928fd3a9e6a]
+aws_security_group.rds: Refreshing state... [id=sg-03913c18a6c9b0f26]
+module.web_estatico.aws_instance.this[0]: Refreshing state... [id=i-0be56c9b60db74bfb]
+aws_db_instance.mysql: Refreshing state... [id=db-4XON2AHF5XE53J2SNPLWLPXKOQ]
+aws_lb_listener.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:listener/app/kuntur-vientosur-dev-web/dff3532678577bf5/f8ff3012b1630aed]
+aws_lb_listener.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:listener/app/kuntur-vientosur-dev-api/f94e56279b8891a7/fafbef40f569dad7]
+aws_lb_target_group_attachment.this["web-0"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5,i-0be56c9b60db74bfb,80]
+aws_lb_target_group_attachment.this["api-0"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd,i-061cba5706d0243a6,80]
+aws_lb_target_group_attachment.this["api-1"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd,i-0e3eda928fd3a9e6a,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mysql will be updated in-place
+  ~ resource "aws_db_instance" "mysql" {
+        id                                    = "db-4XON2AHF5XE53J2SNPLWLPXKOQ"
+        tags                                  = {}
+      ~ vpc_security_group_ids                = [
+          - "sg-03913c18a6c9b0f26",
+        ] -> (known after apply)
+        # (75 unchanged attributes hidden)
+    }
+
+  # aws_lb.this["api"] will be updated in-place
+  ~ resource "aws_lb" "this" {
+        id                                                           = "arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-api/f94e56279b8891a7"
+        name                                                         = "kuntur-vientosur-dev-api"
+      ~ security_groups                                              = [
+          - "sg-08480b92e0918f828",
+        ] -> (known after apply)
+      ~ subnets                                                      = [
+          - "subnet-0682d94c935b11ec4",
+          - "subnet-08bdf02b54300cb45",
+        ] -> (known after apply)
+        tags                                                         = {}
+        # (27 unchanged attributes hidden)
+
+      ~ subnet_mapping (known after apply)
+      - subnet_mapping {
+          - subnet_id            = "subnet-0682d94c935b11ec4" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-08bdf02b54300cb45" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # aws_lb.this["web"] will be updated in-place
+  ~ resource "aws_lb" "this" {
+        id                                                           = "arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-web/dff3532678577bf5"
+        name                                                         = "kuntur-vientosur-dev-web"
+      ~ security_groups                                              = [
+          - "sg-09c8c78999dcd70df",
+        ] -> (known after apply)
+      ~ subnets                                                      = [
+          - "subnet-0682d94c935b11ec4",
+          - "subnet-08bdf02b54300cb45",
+        ] -> (known after apply)
+        tags                                                         = {}
+        # (27 unchanged attributes hidden)
+
+      ~ subnet_mapping (known after apply)
+      - subnet_mapping {
+          - subnet_id            = "subnet-0682d94c935b11ec4" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-08bdf02b54300cb45" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # aws_lb_listener.this["api"] will be updated in-place
+  ~ resource "aws_lb_listener" "this" {
+        id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:211125654878:listener/app/kuntur-vientosur-dev-api/f94e56279b8891a7/fafbef40f569dad7"
+        tags                                                                = {}
+        # (18 unchanged attributes hidden)
+
+      ~ default_action {
+          ~ target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.this["web"] will be updated in-place
+  ~ resource "aws_lb_listener" "this" {
+        id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:211125654878:listener/app/kuntur-vientosur-dev-web/dff3532678577bf5/f8ff3012b1630aed"
+        tags                                                                = {}
+        # (18 unchanged attributes hidden)
+
+      ~ default_action {
+          ~ target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5" -> (known after apply)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_target_group.this["api"] must be replaced
+-/+ resource "aws_lb_target_group" "this" {
+      ~ arn                                = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply)
+      ~ arn_suffix                         = "targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply)
+      + connection_termination             = (known after apply)
+      ~ id                                 = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply)
+      ~ ip_address_type                    = "ipv4" -> (known after apply)
+      ~ load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-api/f94e56279b8891a7",
+        ] -> (known after apply)
+      ~ load_balancing_algorithm_type      = "round_robin" -> (known after apply)
+      ~ load_balancing_anomaly_mitigation  = "off" -> (known after apply)
+      ~ load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> (known after apply)
+        name                               = "kuntur-vientosur-dev-api-tg"
+      + name_prefix                        = (known after apply)
+      + preserve_client_ip                 = (known after apply)
+      ~ protocol_version                   = "HTTP1" -> (known after apply)
+      - tags                               = {} -> null
+      - target_control_port                = 0 -> null
+      ~ vpc_id                             = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (9 unchanged attributes hidden)
+
+      ~ health_check {
+          ~ timeout             = 5 -> (known after apply)
+            # (8 unchanged attributes hidden)
+        }
+
+      ~ stickiness (known after apply)
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ target_failover (known after apply)
+      - target_failover {}
+
+      ~ target_group_health (known after apply)
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      ~ target_health_state (known after apply)
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.this["web"] must be replaced
+-/+ resource "aws_lb_target_group" "this" {
+      ~ arn                                = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5" -> (known after apply)
+      ~ arn_suffix                         = "targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5" -> (known after apply)
+      + connection_termination             = (known after apply)
+      ~ id                                 = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5" -> (known after apply)
+      ~ ip_address_type                    = "ipv4" -> (known after apply)
+      ~ load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:211125654878:loadbalancer/app/kuntur-vientosur-dev-web/dff3532678577bf5",
+        ] -> (known after apply)
+      ~ load_balancing_algorithm_type      = "round_robin" -> (known after apply)
+      ~ load_balancing_anomaly_mitigation  = "off" -> (known after apply)
+      ~ load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> (known after apply)
+        name                               = "kuntur-vientosur-dev-web-tg"
+      + name_prefix                        = (known after apply)
+      + preserve_client_ip                 = (known after apply)
+      ~ protocol_version                   = "HTTP1" -> (known after apply)
+      - tags                               = {} -> null
+      - target_control_port                = 0 -> null
+      ~ vpc_id                             = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (9 unchanged attributes hidden)
+
+      ~ health_check {
+          ~ timeout             = 5 -> (known after apply)
+            # (8 unchanged attributes hidden)
+        }
+
+      ~ stickiness (known after apply)
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ target_failover (known after apply)
+      - target_failover {}
+
+      ~ target_group_health (known after apply)
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      ~ target_health_state (known after apply)
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group_attachment.this["api-0"] must be replaced
+-/+ resource "aws_lb_target_group_attachment" "this" {
+      ~ id               = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd,i-061cba5706d0243a6,80" -> (known after apply)
+      ~ target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply) # forces replacement
+      ~ target_id        = "i-061cba5706d0243a6" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_lb_target_group_attachment.this["api-1"] must be replaced
+-/+ resource "aws_lb_target_group_attachment" "this" {
+      ~ id               = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd,i-0e3eda928fd3a9e6a,80" -> (known after apply)
+      ~ target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-api-tg/446e0824c33f8ffd" -> (known after apply) # forces replacement
+      ~ target_id        = "i-0e3eda928fd3a9e6a" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_lb_target_group_attachment.this["web-0"] must be replaced
+-/+ resource "aws_lb_target_group_attachment" "this" {
+      ~ id               = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5,i-0be56c9b60db74bfb,80" -> (known after apply)
+      ~ target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:211125654878:targetgroup/kuntur-vientosur-dev-web-tg/50e428eb0cfd7be5" -> (known after apply) # forces replacement
+      ~ target_id        = "i-0be56c9b60db74bfb" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_security_group.alb["api"] must be replaced
+-/+ resource "aws_security_group" "alb" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-08480b92e0918f828" -> (known after apply)
+      ~ id                     = "sg-08480b92e0918f828" -> (known after apply)
+        name                   = "kuntur-vientosur-dev-api-alb-sg"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+      - tags                   = {} -> null
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_security_group.alb["web"] must be replaced
+-/+ resource "aws_security_group" "alb" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-09c8c78999dcd70df" -> (known after apply)
+      ~ id                     = "sg-09c8c78999dcd70df" -> (known after apply)
+        name                   = "kuntur-vientosur-dev-web-alb-sg"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+      - tags                   = {} -> null
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_security_group.rds must be replaced
+-/+ resource "aws_security_group" "rds" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-03913c18a6c9b0f26" -> (known after apply)
+      ~ id                     = "sg-03913c18a6c9b0f26" -> (known after apply)
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "MySQL desde los backends"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-01f6d064857ba3cb8",
+                ]
+              - self             = false
+              - to_port          = 3306
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "MySQL desde los backends"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 3306
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "kuntur-vientosur-dev-rds-sg"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+      - tags                   = {} -> null
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.backends.aws_instance.this[0] must be replaced
+-/+ resource "aws_instance" "this" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:211125654878:instance/i-061cba5706d0243a6" -> (known after apply)
+      ~ availability_zone                    = "us-east-1a" -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      ~ id                                   = "i-061cba5706d0243a6" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-0723154b52056af2d" -> (known after apply)
+      ~ private_dns                          = "ip-10-0-11-73.ec2.internal" -> (known after apply)
+      ~ private_ip                           = "10.0.11.73" -> (known after apply)
+      ~ public_dns                           = "ec2-100-57-4-114.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "100.57.4.114" -> (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+      ~ subnet_id                            = "subnet-0682d94c935b11ec4" -> (known after apply) # forces replacement
+        tags                                 = {
+            "Name" = "kuntur-vientosur-dev-backend-01"
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      + user_data_base64                     = (known after apply)
+      ~ vpc_security_group_ids               = [
+          - "sg-01f6d064857ba3cb8",
+        ] -> (known after apply)
+        # (10 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ metadata_options (known after apply)
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ primary_network_interface (known after apply)
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0723154b52056af2d" -> null
+        }
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device (known after apply)
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-00575e8c84258e568" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ secondary_network_interface (known after apply)
+    }
+
+  # module.backends.aws_instance.this[1] must be replaced
+-/+ resource "aws_instance" "this" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:211125654878:instance/i-0e3eda928fd3a9e6a" -> (known after apply)
+      ~ availability_zone                    = "us-east-1b" -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      ~ id                                   = "i-0e3eda928fd3a9e6a" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-0c98517ade7052bca" -> (known after apply)
+      ~ private_dns                          = "ip-10-0-18-47.ec2.internal" -> (known after apply)
+      ~ private_ip                           = "10.0.18.47" -> (known after apply)
+      ~ public_dns                           = "ec2-3-82-107-89.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "3.82.107.89" -> (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+      ~ subnet_id                            = "subnet-08bdf02b54300cb45" -> (known after apply) # forces replacement
+        tags                                 = {
+            "Name" = "kuntur-vientosur-dev-backend-02"
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      + user_data_base64                     = (known after apply)
+      ~ vpc_security_group_ids               = [
+          - "sg-01f6d064857ba3cb8",
+        ] -> (known after apply)
+        # (10 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ metadata_options (known after apply)
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ primary_network_interface (known after apply)
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0c98517ade7052bca" -> null
+        }
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device (known after apply)
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0bcd6761c130fd08f" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ secondary_network_interface (known after apply)
+    }
+
+  # module.backends.aws_security_group.this must be replaced
+-/+ resource "aws_security_group" "this" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-01f6d064857ba3cb8" -> (known after apply)
+      ~ id                     = "sg-01f6d064857ba3cb8" -> (known after apply)
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP solo desde el ALB de backends"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-08480b92e0918f828",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTP solo desde el ALB de backends"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 80
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "kuntur-vientosur-dev-backend-sg"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+        tags                   = {
+            "Name" = "kuntur-vientosur-dev-backend-sg"
+        }
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_db_subnet_group.database[0] will be updated in-place
+  ~ resource "aws_db_subnet_group" "database" {
+        id                      = "kuntur-vientosur-dev-vpc"
+        name                    = "kuntur-vientosur-dev-vpc"
+      ~ subnet_ids              = [
+          - "subnet-04aa66e6ed6aa3202",
+          - "subnet-0dcbc06e295e52cc3",
+        ] -> (known after apply)
+        tags                    = {
+            "Name" = "kuntur-vientosur-dev-vpc"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] must be replaced
+-/+ resource "aws_default_network_acl" "this" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:network-acl/acl-01bb15222e56f01bf" -> (known after apply)
+      ~ default_network_acl_id = "acl-01bb15222e56f01bf" -> (known after apply) # forces replacement
+      ~ id                     = "acl-01bb15222e56f01bf" -> (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+      - subnet_ids             = [
+          - "subnet-04aa66e6ed6aa3202",
+          - "subnet-0682d94c935b11ec4",
+          - "subnet-08bdf02b54300cb45",
+          - "subnet-0dcbc06e295e52cc3",
+        ] -> null
+        tags                   = {
+            "Name" = "kuntur-vientosur-dev-vpc-default"
+        }
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply)
+        # (2 unchanged attributes hidden)
+
+      - egress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - egress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      + egress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + egress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+
+      - ingress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - ingress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      + ingress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + ingress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] must be replaced
+-/+ resource "aws_default_route_table" "default" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:route-table/rtb-00df9b9ea7b23e9ee" -> (known after apply)
+      ~ default_route_table_id = "rtb-00df9b9ea7b23e9ee" -> (known after apply) # forces replacement
+      ~ id                     = "rtb-00df9b9ea7b23e9ee" -> (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+      - propagating_vgws       = [] -> null
+      ~ route                  = [] -> (known after apply)
+        tags                   = {
+            "Name" = "kuntur-vientosur-dev-vpc-default"
+        }
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply)
+        # (2 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.vpc.aws_default_security_group.this[0] must be replaced
+-/+ resource "aws_default_security_group" "this" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-031d9f1e97e29f282" -> (known after apply)
+      ~ description            = "default VPC security group" -> (known after apply)
+      ~ egress                 = [] -> (known after apply)
+      ~ id                     = "sg-031d9f1e97e29f282" -> (known after apply)
+      ~ ingress                = [] -> (known after apply)
+      ~ name                   = "default" -> (known after apply)
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+        tags                   = {
+            "Name" = "kuntur-vientosur-dev-vpc-default"
+        }
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be updated in-place
+  ~ resource "aws_internet_gateway" "this" {
+        id       = "igw-07a83a94a9e9d7164"
+        tags     = {
+            "Name" = "kuntur-vientosur-dev-vpc"
+        }
+      ~ vpc_id   = "vpc-0da2f73b08fad6526" -> (known after apply)
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route.database_internet_gateway[0] must be replaced
+-/+ resource "aws_route" "database_internet_gateway" {
+      ~ id                          = "r-rtb-01aaa4da80465c32c1080289494" -> (known after apply)
+      + instance_id                 = (known after apply)
+      + instance_owner_id           = (known after apply)
+      + network_interface_id        = (known after apply)
+      ~ origin                      = "CreateRoute" -> (known after apply)
+      ~ route_table_id              = "rtb-01aaa4da80465c32c" -> (known after apply) # forces replacement
+      ~ state                       = "active" -> (known after apply)
+        # (14 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] must be replaced
+-/+ resource "aws_route" "public_internet_gateway" {
+      ~ id                          = "r-rtb-0e8953e6ebf78f5801080289494" -> (known after apply)
+      + instance_id                 = (known after apply)
+      + instance_owner_id           = (known after apply)
+      + network_interface_id        = (known after apply)
+      ~ origin                      = "CreateRoute" -> (known after apply)
+      ~ route_table_id              = "rtb-0e8953e6ebf78f580" -> (known after apply) # forces replacement
+      ~ state                       = "active" -> (known after apply)
+        # (14 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.vpc.aws_route_table.database[0] must be replaced
+-/+ resource "aws_route_table" "database" {
+      ~ arn              = "arn:aws:ec2:us-east-1:211125654878:route-table/rtb-01aaa4da80465c32c" -> (known after apply)
+      ~ id               = "rtb-01aaa4da80465c32c" -> (known after apply)
+      ~ owner_id         = "211125654878" -> (known after apply)
+      ~ propagating_vgws = [] -> (known after apply)
+      ~ route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-07a83a94a9e9d7164"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+        tags             = {
+            "Name" = "kuntur-vientosur-dev-vpc-db"
+        }
+      ~ vpc_id           = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table.public[0] must be replaced
+-/+ resource "aws_route_table" "public" {
+      ~ arn              = "arn:aws:ec2:us-east-1:211125654878:route-table/rtb-0e8953e6ebf78f580" -> (known after apply)
+      ~ id               = "rtb-0e8953e6ebf78f580" -> (known after apply)
+      ~ owner_id         = "211125654878" -> (known after apply)
+      ~ propagating_vgws = [] -> (known after apply)
+      ~ route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-07a83a94a9e9d7164"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+        tags             = {
+            "Name" = "kuntur-vientosur-dev-vpc-public"
+        }
+      ~ vpc_id           = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table_association.database[0] must be replaced
+-/+ resource "aws_route_table_association" "database" {
+      ~ id             = "rtbassoc-090072e86f2829b1c" -> (known after apply)
+      ~ route_table_id = "rtb-01aaa4da80465c32c" -> (known after apply)
+      ~ subnet_id      = "subnet-04aa66e6ed6aa3202" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table_association.database[1] must be replaced
+-/+ resource "aws_route_table_association" "database" {
+      ~ id             = "rtbassoc-0904e061f8d1b5554" -> (known after apply)
+      ~ route_table_id = "rtb-01aaa4da80465c32c" -> (known after apply)
+      ~ subnet_id      = "subnet-0dcbc06e295e52cc3" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] must be replaced
+-/+ resource "aws_route_table_association" "public" {
+      ~ id             = "rtbassoc-0b6f6ff7985944879" -> (known after apply)
+      ~ route_table_id = "rtb-0e8953e6ebf78f580" -> (known after apply)
+      ~ subnet_id      = "subnet-0682d94c935b11ec4" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] must be replaced
+-/+ resource "aws_route_table_association" "public" {
+      ~ id             = "rtbassoc-0ef9ac610c0e06fd7" -> (known after apply)
+      ~ route_table_id = "rtb-0e8953e6ebf78f580" -> (known after apply)
+      ~ subnet_id      = "subnet-08bdf02b54300cb45" -> (known after apply) # forces replacement
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.database[0] must be replaced
+-/+ resource "aws_subnet" "database" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:211125654878:subnet/subnet-04aa66e6ed6aa3202" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az1" -> (known after apply)
+      ~ cidr_block                                     = "10.0.128.0/20" -> "10.5.128.0/20" # forces replacement
+      - enable_lni_at_device_index                     = 0 -> null
+      ~ id                                             = "subnet-04aa66e6ed6aa3202" -> (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "211125654878" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name" = "kuntur-vientosur-dev-vpc-db-us-east-1a"
+        }
+      ~ vpc_id                                         = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.database[1] must be replaced
+-/+ resource "aws_subnet" "database" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:211125654878:subnet/subnet-0dcbc06e295e52cc3" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az2" -> (known after apply)
+      ~ cidr_block                                     = "10.0.144.0/20" -> "10.5.144.0/20" # forces replacement
+      - enable_lni_at_device_index                     = 0 -> null
+      ~ id                                             = "subnet-0dcbc06e295e52cc3" -> (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "211125654878" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name" = "kuntur-vientosur-dev-vpc-db-us-east-1b"
+        }
+      ~ vpc_id                                         = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] must be replaced
+-/+ resource "aws_subnet" "public" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:211125654878:subnet/subnet-0682d94c935b11ec4" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az1" -> (known after apply)
+      ~ cidr_block                                     = "10.0.0.0/20" -> "10.5.0.0/20" # forces replacement
+      - enable_lni_at_device_index                     = 0 -> null
+      ~ id                                             = "subnet-0682d94c935b11ec4" -> (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "211125654878" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name" = "kuntur-vientosur-dev-vpc-public-us-east-1a"
+        }
+      ~ vpc_id                                         = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] must be replaced
+-/+ resource "aws_subnet" "public" {
+      ~ arn                                            = "arn:aws:ec2:us-east-1:211125654878:subnet/subnet-08bdf02b54300cb45" -> (known after apply)
+      ~ availability_zone_id                           = "use1-az2" -> (known after apply)
+      ~ cidr_block                                     = "10.0.16.0/20" -> "10.5.16.0/20" # forces replacement
+      - enable_lni_at_device_index                     = 0 -> null
+      ~ id                                             = "subnet-08bdf02b54300cb45" -> (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      - map_customer_owned_ip_on_launch                = false -> null
+      ~ owner_id                                       = "211125654878" -> (known after apply)
+      ~ private_dns_hostname_type_on_launch            = "ip-name" -> (known after apply)
+        tags                                           = {
+            "Name" = "kuntur-vientosur-dev-vpc-public-us-east-1b"
+        }
+      ~ vpc_id                                         = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (11 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this[0] must be replaced
+-/+ resource "aws_vpc" "this" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:211125654878:vpc/vpc-0da2f73b08fad6526" -> (known after apply)
+      - assign_generated_ipv6_cidr_block     = false -> null
+      ~ cidr_block                           = "10.0.0.0/16" -> "10.5.0.0/16" # forces replacement
+      ~ default_network_acl_id               = "acl-01bb15222e56f01bf" -> (known after apply)
+      ~ default_route_table_id               = "rtb-00df9b9ea7b23e9ee" -> (known after apply)
+      ~ default_security_group_id            = "sg-031d9f1e97e29f282" -> (known after apply)
+      ~ dhcp_options_id                      = "dopt-06b18393ba2618719" -> (known after apply)
+      ~ enable_network_address_usage_metrics = false -> (known after apply)
+      ~ id                                   = "vpc-0da2f73b08fad6526" -> (known after apply)
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      - ipv6_netmask_length                  = 0 -> null
+      ~ main_route_table_id                  = "rtb-00df9b9ea7b23e9ee" -> (known after apply)
+      ~ owner_id                             = "211125654878" -> (known after apply)
+        tags                                 = {
+            "Name" = "kuntur-vientosur-dev-vpc"
+        }
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.web_estatico.aws_instance.this[0] must be replaced
+-/+ resource "aws_instance" "this" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:211125654878:instance/i-0be56c9b60db74bfb" -> (known after apply)
+      ~ availability_zone                    = "us-east-1a" -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      ~ id                                   = "i-0be56c9b60db74bfb" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-0703e580ea9471df5" -> (known after apply)
+      ~ private_dns                          = "ip-10-0-7-114.ec2.internal" -> (known after apply)
+      ~ private_ip                           = "10.0.7.114" -> (known after apply)
+      ~ public_dns                           = "ec2-3-231-148-194.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "3.231.148.194" -> (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+      ~ subnet_id                            = "subnet-0682d94c935b11ec4" -> (known after apply) # forces replacement
+        tags                                 = {
+            "Name" = "kuntur-vientosur-dev-web-01"
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      + user_data_base64                     = (known after apply)
+      ~ vpc_security_group_ids               = [
+          - "sg-041258d8a6fb1797d",
+        ] -> (known after apply)
+        # (10 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ metadata_options (known after apply)
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ primary_network_interface (known after apply)
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0703e580ea9471df5" -> null
+        }
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device (known after apply)
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - tags_all              = {
+              - "Asignatura"  = "AUY1103"
+              - "Environment" = "DEV"
+              - "Owner"       = "Jose Yovera"
+              - "Project"     = "kuntur-vientosur"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-069433dedf818ddb4" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ secondary_network_interface (known after apply)
+    }
+
+  # module.web_estatico.aws_security_group.this must be replaced
+-/+ resource "aws_security_group" "this" {
+      ~ arn                    = "arn:aws:ec2:us-east-1:211125654878:security-group/sg-041258d8a6fb1797d" -> (known after apply)
+      ~ id                     = "sg-041258d8a6fb1797d" -> (known after apply)
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP solo desde el ALB web"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-09c8c78999dcd70df",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTP solo desde el ALB web"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 80
+            },
+            # (1 unchanged element hidden)
+        ]
+        name                   = "kuntur-vientosur-dev-web-sg"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "211125654878" -> (known after apply)
+        tags                   = {
+            "Name" = "kuntur-vientosur-dev-web-sg"
+        }
+      ~ vpc_id                 = "vpc-0da2f73b08fad6526" -> (known after apply) # forces replacement
+        # (5 unchanged attributes hidden)
+    }
+
+Plan: 29 to add, 7 to change, 29 to destroy.
+
+Changes to Outputs:
+  ~ backends_ids      = [
+      ~ "i-061cba5706d0243a6" -> (known after apply),
+      ~ "i-0e3eda928fd3a9e6a" -> (known after apply),
+    ]
+  ~ subredes_datos    = "10.0.128.0/20, 10.0.144.0/20" -> "10.5.128.0/20, 10.5.144.0/20"
+  ~ subredes_publicas = [
+      ~ "10.0.0.0/20" -> "10.5.0.0/20",
+      ~ "10.0.16.0/20" -> "10.5.16.0/20",
+    ]
+
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
