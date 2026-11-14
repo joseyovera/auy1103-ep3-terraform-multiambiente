@@ -1,0 +1,17 @@
+# Carpeta de providers descargados (pesa mucho y se regenera con init)
+.terraform/
+
+# Estados: contienen secretos en texto plano
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+
+# Planes guardados y logs de depuracion
+*.tfplan
+*.log
+crash.log
+
+# Archivos de override locales
+override.tf
+override.tf.json
+*_override.tf
