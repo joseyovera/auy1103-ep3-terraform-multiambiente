@@ -47,3 +47,16 @@ locals {
   # Si la variable viene vacia (null), se usa la cantidad del ambiente
   cantidad_zonas = coalesce(var.cantidad_zonas, lookup(local.cfg, "zonas", 2))
 }
+
+locals {
+  # ---------- 4. Red ----------
+  # Primeras N zonas disponibles (2 en dev/qa, 3 en prod)
+  zonas = slice(data.aws_availability_zones.disponibles.names, 0, local.cantidad_zonas)
+
+  # Una subred publica por zona: porciones 0, 1, 2
+  subredes_publicas = [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i)]
+
+  # Subredes de datos solo si se piden: porciones 8, 9, 10
+  subredes_datos = var.crear_subred_datos ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 8)] : []
+}
+
