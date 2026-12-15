@@ -16,7 +16,7 @@ module "vpc" {
   create_database_internet_gateway_route = var.crear_subred_datos
 
   # NAT Gateway: solo en prod, y uno solo
-  enable_nat_gateway = local.es_prod
+  enable_nat_gateway = local.es_critico
   single_nat_gateway = true
 
   enable_dns_hostnames = true

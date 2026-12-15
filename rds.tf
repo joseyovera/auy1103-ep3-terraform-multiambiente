@@ -1,5 +1,5 @@
 locals {
-  # Snapshot final: dev segun conservar_datos; qa y prod siempre
+  # Snapshot final: dev segun conservar_datos; qa, staging y prod siempre
   saltar_snapshot = !(var.environment != "dev" || var.conservar_datos)
   nombre_snapshot = format("%s-final-%s", local.prefijo, random_id.snapshot.hex)
 }
@@ -17,7 +17,7 @@ resource "random_id" "snapshot" {
 
 resource "aws_security_group" "rds" {
   name        = "${local.prefijo}-rds-sg"
-  description = "MySQL desde los backends y desde la IP del estudiante"
+  description = "MySQL desde los backends y, segun el ambiente, desde la IP del estudiante"
   vpc_id      = module.vpc.vpc_id
 
   ingress {
@@ -28,12 +28,17 @@ resource "aws_security_group" "rds" {
     security_groups = [module.backends.security_group_id]
   }
 
-  ingress {
-    description = "MySQL desde la IP del estudiante (DBeaver)"
-    from_port   = 3306
-    to_port     = 3306
-    protocol    = "tcp"
-    cidr_blocks = [local.mi_ip_cidr]
+  # Regla condicional: solo existe si el ambiente permite acceso externo a la base
+  dynamic "ingress" {
+    for_each = local.db_externo ? [local.mi_ip_cidr] : []
+
+    content {
+      description = "MySQL desde la IP del estudiante (DBeaver)"
+      from_port   = 3306
+      to_port     = 3306
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
 
   egress {
@@ -56,7 +61,7 @@ resource "aws_db_instance" "mysql" {
   identifier        = "${local.prefijo}-mysql"
   engine            = "mysql"
   engine_version    = "8.0"
-  instance_class    = "db.t3.micro"
+  instance_class    = local.clase_db
   allocated_storage = 20
 
   db_name  = var.proyecto
@@ -68,7 +73,7 @@ resource "aws_db_instance" "mysql" {
 
   db_subnet_group_name   = var.crear_subred_datos ? module.vpc.database_subnet_group_name : one(aws_db_subnet_group.publicas[*].name)
   vpc_security_group_ids = [aws_security_group.rds.id]
-  publicly_accessible    = true
+  publicly_accessible    = local.db_externo
 
   # Proteccion segun el ambiente
   multi_az                = local.es_prod ? true : false

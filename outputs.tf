@@ -3,6 +3,16 @@ output "ambiente" {
   value       = upper(var.environment)
 }
 
+output "region" {
+  description = "Region donde se desplego el ambiente"
+  value       = local.region
+}
+
+output "tipo_instancia" {
+  description = "Tamano de las instancias EC2 de este ambiente"
+  value       = local.tipo_instancia
+}
+
 output "url_sitio_web" {
   description = "URL del sitio estatico"
   value       = format("http://%s", aws_lb.this["web"].dns_name)
@@ -30,12 +40,12 @@ output "subredes_datos" {
 
 output "nat_gateway" {
   description = "Estado del NAT Gateway segun el ambiente"
-  value       = local.es_prod ? format("NAT activo: %s", one(module.vpc.natgw_ids)) : format("NAT deshabilitado en %s", var.environment)
+  value       = local.es_critico ? format("NAT activo: %s", one(module.vpc.natgw_ids)) : format("NAT deshabilitado en %s", var.environment)
 }
 
-output "regla_ssh" {
-  description = "Estado de la regla de administracion por SSH"
-  value       = contains(local.reglas_web.ssh_admin.ambientes, var.environment) ? format("SSH habilitado desde %s", local.mi_ip_cidr) : format("SSH deshabilitado en %s", var.environment)
+output "reglas_administracion" {
+  description = "Puertos de administracion habilitados en este ambiente"
+  value       = length([for clave, regla in var.reglas_administracion : clave if contains(regla.ambientes, var.environment)]) > 0 ? format("Habilitados desde %s: %s", local.mi_ip_cidr, join(", ", [for clave, regla in var.reglas_administracion : format("%s (%d)", clave, regla.puerto) if contains(regla.ambientes, var.environment)])) : format("Sin puertos de administracion en %s", var.environment)
 }
 
 output "backends_ids" {
@@ -60,8 +70,8 @@ output "db_password" {
 }
 
 output "rds_proteccion" {
-  description = "Resumen de la proteccion de RDS en este ambiente"
-  value       = format("Multi-AZ: %s | deletion_protection: %s | backups: %d dias", aws_db_instance.mysql.multi_az, aws_db_instance.mysql.deletion_protection, aws_db_instance.mysql.backup_retention_period)
+  description = "Resumen de la configuracion de RDS en este ambiente"
+  value       = format("Clase: %s | Multi-AZ: %s | deletion_protection: %s | backups: %d dias | acceso externo: %s", aws_db_instance.mysql.instance_class, aws_db_instance.mysql.multi_az, aws_db_instance.mysql.deletion_protection, aws_db_instance.mysql.backup_retention_period, local.db_externo)
 }
 
 output "snapshot_final" {

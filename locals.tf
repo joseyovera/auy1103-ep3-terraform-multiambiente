@@ -3,36 +3,48 @@ locals {
   # Ejemplo: "kuntur-vientosur-dev". Sin espacios ni mayusculas.
   prefijo = replace(lower(trimspace(format("%s-%s-%s", var.empresa, var.proyecto, var.environment))), " ", "-")
 
-  # ---------- 2. Etiquetas comunes ----------
+  # ---------- 2. Region, tamanos y acceso (desde variables) ----------
+  region         = coalesce(var.region, lookup(var.regiones, var.environment, "us-east-1"))
+  tipo_instancia = lookup(var.tamanos_instancia, var.environment, "t3.micro")
+  clase_db       = lookup(var.clases_db, var.environment, "db.t3.micro")
+  db_externo     = lookup(var.acceso_db_externo, var.environment, false)
+
+  # ---------- 3. Etiquetas comunes ----------
   tags_base = {
     Environment = upper(var.environment)
     Project     = format("%s-%s", var.empresa, var.proyecto)
     Asignatura  = "AUY1103"
+    Region      = local.region
   }
 
   tags_comunes = merge(local.tags_base, {
     Owner = title(join(", ", var.integrantes))
   })
 
-  # ---------- 3. Configuracion por ambiente ----------
+  # ---------- 4. Configuracion por ambiente ----------
   es_prod = var.environment == "prod"
+
+  # staging y prod son ambientes criticos: NAT y servidores en subredes privadas
+  es_critico = contains(["staging", "prod"], var.environment)
 
   config = {
     dev = {
       backends          = 2
-      instance_type     = "t3.micro"
       zonas             = 2
       retencion_backups = 1
     }
     qa = {
       backends          = 3
-      instance_type     = "t3.micro"
       zonas             = 2
       retencion_backups = 3
     }
+    staging = {
+      backends          = 3
+      zonas             = 3
+      retencion_backups = 5
+    }
     prod = {
       backends          = 4
-      instance_type     = "t3.small"
       zonas             = 3
       retencion_backups = 7
     }
@@ -41,7 +53,6 @@ locals {
   # Valores del ambiente elegido, cada uno con lookup() y un valor por defecto
   cfg               = local.config[var.environment]
   cantidad_backends = lookup(local.cfg, "backends", 2)
-  tipo_instancia    = lookup(local.cfg, "instance_type", "t3.micro")
   retencion_backups = lookup(local.cfg, "retencion_backups", 1)
 
   # Si la variable viene vacia (null), se usa la cantidad del ambiente
@@ -60,7 +71,7 @@ locals {
   subredes_datos = var.crear_subred_datos ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 8)] : []
 
   # Subredes privadas solo en prod: porciones 4, 5, 6
-  subredes_privadas = local.es_prod ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 4)] : []
+  subredes_privadas = local.es_critico ? [for i, zona in local.zonas : cidrsubnet(var.vpc_cidr, 4, i + 4)] : []
 }
 
 locals {
