@@ -113,6 +113,18 @@ variable "acceso_db_externo" {
   }
 }
 
+
+variable "cidr_admin" {
+  description = "CIDR fijo para administracion (SSH y DBeaver). null detecta la IP publica automaticamente"
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.cidr_admin == null ? true : can(cidrhost(var.cidr_admin, 0))
+    error_message = "cidr_admin debe ser un CIDR valido, por ejemplo 200.1.2.3/32."
+  }
+}
+
 # ---------- Nombres ----------
 variable "empresa" {
   description = "Nombre corto de la empresa, usado en el prefijo de los recursos"

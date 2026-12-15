@@ -1,6 +1,6 @@
 locals {
   # Mi IP con /32 (trimspace quita el salto de linea que devuelve el servicio)
-  mi_ip_cidr = format("%s/32", trimspace(data.http.mi_ip.response_body))
+  mi_ip_cidr = coalesce(var.cidr_admin, format("%s/32", trimspace(data.http.mi_ip.response_body)))
 
   # Politica de seguridad parametrizada: una regla por cada entrada de var.reglas_administracion
   reglas_admin = {
