@@ -17,3 +17,9 @@ output "security_group_id" {
   description = "ID del security group del servidor"
   value       = aws_security_group.this.id
 }
+
+
+output "availability_zones" {
+  description = "Zona de disponibilidad de cada instancia"
+  value       = aws_instance.this[*].availability_zone
+}

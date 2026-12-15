@@ -78,3 +78,19 @@ output "snapshot_final" {
   description = "Nombre del snapshot que se tomara al destruir, o aviso si no habra"
   value       = local.saltar_snapshot ? "Sin snapshot final (conservar_datos = false)" : local.nombre_snapshot
 }
+
+
+output "disco_datos" {
+  description = "Disco EBS de datos conectado al sitio estatico"
+  value       = format("%s | %d GB | zona %s", aws_ebs_volume.datos.id, aws_ebs_volume.datos.size, aws_ebs_volume.datos.availability_zone)
+}
+
+output "alarmas_cpu" {
+  description = "Alarmas de CPU creadas, una por backend"
+  value       = keys(aws_cloudwatch_metric_alarm.cpu_backend)
+}
+
+output "tema_alertas" {
+  description = "Tema SNS que recibe las alertas"
+  value       = aws_sns_topic.alertas.name
+}
